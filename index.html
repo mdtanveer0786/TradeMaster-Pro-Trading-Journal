@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>TradeMaster Pro • Trading Journal</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Mobile Menu Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Trade<span class="gradient">Master</span></span>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="trades">
+                    <i class="fas fa-list"></i>
+                    <span>Trade History</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-section="journal">
+                    <i class="fas fa-book-open"></i>
+                    <span>Journal</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="user-info">
+                        <span class="user-name">Alex Trader</span>
+                        <span class="user-role">Premium Member</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="mobile-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>TradeMaster</span>
+                </div>
+                <button class="mobile-add" id="mobileAddBtn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="section active">
+                <div class="section-header">
+                    <div>
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle">Welcome back, Alex! Here's your trading overview</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="exportBtn">
+                            <i class="fas fa-download"></i>
+                            <span>Export</span>
+                        </button>
+                        <label class="btn btn-outline" for="importFile">
+                            <i class="fas fa-upload"></i>
+                            <span>Import</span>
+                        </label>
+                        <input type="file" id="importFile" accept=".csv,.json" hidden>
+                        <button class="btn btn-danger" id="clearAllBtn">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Trades</span>
+                            <span class="stat-value" id="totalTrades">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Win Rate</span>
+                            <span class="stat-value" id="winRate">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Net P/L</span>
+                            <span class="stat-value" id="netPL">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Profit Factor</span>
+                            <span class="stat-value" id="profitFactor">0.0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Expectancy</span>
+                            <span class="stat-value" id="expectancy">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon pink">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Max DD</span>
+                            <span class="stat-value" id="maxDrawdown">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Equity Curve</h3>
+                            <select class="chart-select" id="equityTimeframe">
+                                <option value="all">All Time</option>
+                                <option value="month">Last 30 Days</option>
+                                <option value="week">Last 7 Days</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="equityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Win/Loss Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="winLossChart"></canvas>
+                        </div>
+                        <div class="chart-footer" id="winLossStats">
+                            <span><i class="fas fa-circle" style="color: #10b981;"></i> Wins: 0</span>
+                            <span><i class="fas fa-circle" style="color: #ef4444;"></i> Losses: 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-section">
+                    <h2 class="section-title">Advanced Analytics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon blue">
+                                <i class="fas fa-dice-d6"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-label">Avg R Multiple</span>
+                                <span class="metric-value" id="avgR">0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon green">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-label">Best Strategy</span>
+                                <span class="metric-value" id="bestStrategy">—</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon orange">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-label">Risk Score</span>
+                                <span class="metric-value" id="riskScore">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon purple">
+                                <i class="fas fa-chart-simple"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-label">Sharpe Ratio</span>
+                                <span class="metric-value" id="sharpeRatio">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <h3><i class="fas fa-brain"></i> Trading Psychology</h3>
+                            <button class="btn-icon" id="editPsychologyBtn">
+                                <i class="fas fa-pen"></i>
+                            </button>
+                        </div>
+                        <div class="psychology-content" id="psychologyContent">
+                            <p class="psychology-text">"Stay disciplined and follow your trading plan."</p>
+                            <div class="psychology-stats">
+                                <span><i class="fas fa-check-circle" style="color: #10b981;"></i> Discipline: 85%</span>
+                                <span><i class="fas fa-chart-line" style="color: #3b82f6;"></i> Current Streak: 0
+                                    wins</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Monthly P&L</h3>
+                            <span class="badge" id="currentYear">2024</span>
+                        </div>
+                        <div class="monthly-grid" id="monthlyPL">
+                            <!-- Monthly data will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-trades">
+                    <div class="recent-header">
+                        <h3>Recent Trades</h3>
+                        <button class="btn-text" onclick="journal.showSection('trades')">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="trades-list" id="recentTradesList">
+                        <p class="text-secondary">No recent trades</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trades Section -->
+            <section id="tradesSection" class="section">
+                <div class="section-header">
+                    <div>
+                        <h1 class="page-title">Trade History</h1>
+                        <p class="page-subtitle">Manage and review all your trades</p>
+                    </div>
+                    <button class="btn-primary" id="addTradeBtn">
+                        <i class="fas fa-plus"></i> New Trade
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-list"></i> All
+                        </button>
+                        <button class="filter-btn" data-filter="win">
+                            <i class="fas fa-check-circle"></i> Wins
+                        </button>
+                        <button class="filter-btn" data-filter="loss">
+                            <i class="fas fa-times-circle"></i> Losses
+                        </button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchTrades" placeholder="Search by pair...">
+                    </div>
+                </div>
+
+                <div class="trades-container">
+                    <div class="trades-header">
+                        <span>Pair</span>
+                        <span>Date</span>
+                        <span>Type</span>
+                        <span>P/L</span>
+                        <span>R Multiple</span>
+                        <span>Strategy</span>
+                        <span>Actions</span>
+                    </div>
+                    <div class="trades-list" id="tradesList"></div>
+                    <div class="empty-state" id="tradesEmptyState">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>No Trades Yet</h3>
+                        <p>Start by adding your first trade</p>
+                        <button class="btn-primary" onclick="journal.openTradeModal()">
+                            <i class="fas fa-plus"></i> Add Trade
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analyticsSection" class="section">
+                <div class="section-header">
+                    <div>
+                        <h1 class="page-title">Performance Analytics</h1>
+                        <p class="page-subtitle">Deep insights into your trading performance</p>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Performance Summary</h3>
+                        <div class="analytics-stats">
+                            <div class="analytics-stat">
+                                <span>Total Trades</span>
+                                <strong id="analyticsTotalTrades">0</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Winning Trades</span>
+                                <strong class="win" id="analyticsWins">0</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Losing Trades</span>
+                                <strong class="loss" id="analyticsLosses">0</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Win Rate</span>
+                                <strong id="analyticsWinRate">0%</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Total Profit</span>
+                                <strong class="win" id="analyticsTotalProfit">$0.00</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Total Loss</span>
+                                <strong class="loss" id="analyticsTotalLoss">$0.00</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Net P/L</span>
+                                <strong id="analyticsNetPL">$0.00</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Profit Factor</span>
+                                <strong id="analyticsProfitFactor">0.0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Risk Metrics</h3>
+                        <div class="analytics-stats">
+                            <div class="analytics-stat">
+                                <span>Avg Risk per Trade</span>
+                                <strong id="analyticsAvgRisk">0%</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Max Drawdown</span>
+                                <strong class="loss" id="analyticsMaxDD">$0.00</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Sharpe Ratio</span>
+                                <strong id="analyticsSharpe">0.00</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Expectancy</span>
+                                <strong id="analyticsExpectancy">$0.00</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Avg R Multiple</span>
+                                <strong id="analyticsAvgR">0.00</strong>
+                            </div>
+                            <div class="analytics-stat">
+                                <span>Risk Score</span>
+                                <strong id="analyticsRiskScore">0%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card full-width">
+                        <h3>Strategy Performance</h3>
+                        <div class="strategy-list" id="strategyPerformance">
+                            <p class="text-secondary">No strategy data available</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card full-width">
+                        <h3>Monthly Breakdown</h3>
+                        <div class="monthly-breakdown" id="monthlyBreakdown">
+                            <p class="text-secondary">No monthly data available</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Journal Section -->
+            <section id="journalSection" class="section">
+                <div class="section-header">
+                    <div>
+                        <h1 class="page-title">Trading Journal</h1>
+                        <p class="page-subtitle">Document your thoughts and improve your psychology</p>
+                    </div>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-card">
+                        <h3>Daily Trading Notes</h3>
+                        <div class="journal-entries" id="journalEntriesList">
+                            <p class="text-secondary">No journal entries yet</p>
+                        </div>
+                        <button class="btn-primary" id="addJournalEntry">
+                            <i class="fas fa-plus"></i> Add Entry
+                        </button>
+                    </div>
+
+                    <div class="journal-card">
+                        <h3>Trading Psychology</h3>
+                        <div class="psychology-metrics">
+                            <div class="psychology-metric">
+                                <span>Discipline Score</span>
+                                <div class="progress-bar">
+                                    <div class="progress" id="disciplineProgress" style="width: 85%"></div>
+                                </div>
+                                <span class="percentage" id="disciplinePercentage">85%</span>
+                            </div>
+                            <div class="psychology-metric">
+                                <span>Emotional Control</span>
+                                <div class="progress-bar">
+                                    <div class="progress" id="emotionalProgress" style="width: 75%"></div>
+                                </div>
+                                <span class="percentage" id="emotionalPercentage">75%</span>
+                            </div>
+                            <div class="psychology-metric">
+                                <span>Plan Adherence</span>
+                                <div class="progress-bar">
+                                    <div class="progress" id="planProgress" style="width: 90%"></div>
+                                </div>
+                                <span class="percentage" id="planPercentage">90%</span>
+                            </div>
+                        </div>
+                        <button class="btn-outline" id="updatePsychologyBtn">
+                            <i class="fas fa-pen"></i> Update Scores
+                        </button>
+                    </div>
+
+                    <div class="journal-card full-width">
+                        <h3>Trading Lessons</h3>
+                        <div class="lessons-list" id="lessonsList">
+                            <p class="text-secondary">No lessons learned yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="section">
+                <div class="section-header">
+                    <div>
+                        <h1 class="page-title">Settings</h1>
+                        <p class="page-subtitle">Customize your trading journal</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>General Settings</h3>
+                        <div class="setting-item">
+                            <label>Default Lot Size</label>
+                            <input type="number" id="defaultLotSize" value="1" step="0.01" min="0.01">
+                        </div>
+                        <div class="setting-item">
+                            <label>Currency</label>
+                            <select id="currency">
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Date Format</label>
+                            <select id="dateFormat">
+                                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Display Settings</h3>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <select id="theme">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Chart Style</label>
+                            <select id="chartStyle">
+                                <option value="line">Line</option>
+                                <option value="bar">Bar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Data Management</h3>
+                        <div class="setting-item">
+                            <button class="btn-outline" id="backupDataBtn">
+                                <i class="fas fa-download"></i> Backup Data
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <label for="restoreFile">Restore Data</label>
+                            <input type="file" id="restoreFile" accept=".json">
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn-danger" id="resetDataBtn">
+                                <i class="fas fa-exclamation-triangle"></i> Reset All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Trade Modal -->
+    <div class="modal" id="tradeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Trade</h2>
+                <button class="modal-close" id="closeTradeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="tradeForm">
+                <input type="hidden" id="tradeId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Date *</label>
+                        <input type="date" id="tradeDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-coins"></i> Pair *</label>
+                        <input type="text" id="tradePair" placeholder="BTC/USDT" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-arrow-up"></i> Type</label>
+                        <select id="tradeType">
+                            <option value="Buy">Buy (Long)</option>
+                            <option value="Sell">Sell (Short)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-cubes"></i> Lot Size</label>
+                        <input type="number" id="tradeLotSize" step="0.01" value="1" min="0.01">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-sign-in-alt"></i> Entry *</label>
+                        <input type="number" id="tradeEntry" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-sign-out-alt"></i> Exit *</label>
+                        <input type="number" id="tradeExit" step="any" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-stop"></i> Stop Loss</label>
+                        <input type="number" id="tradeStopLoss" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-flag-checkered"></i> Take Profit</label>
+                        <input type="number" id="tradeTakeProfit" step="any">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-chart-pie"></i> Strategy</label>
+                        <input type="text" id="tradeStrategy" placeholder="e.g., Breakout">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-exclamation-triangle"></i> Risk %</label>
+                        <input type="number" id="tradeRiskPercent" step="0.1" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-sticky-note"></i> Notes</label>
+                    <textarea id="tradeNotes" rows="2" placeholder="Trade notes..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-camera"></i> Screenshot</label>
+                    <input type="file" id="tradeScreenshot" accept="image/*">
+                </div>
+
+                <div class="form-error" id="formError"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Save Trade
+                    </button>
+                    <button type="button" class="btn-outline" id="cancelTradeBtn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Journal Entry Modal -->
+    <div class="modal" id="journalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Journal Entry</h2>
+                <button class="modal-close" id="closeJournalModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="journalForm">
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> Title</label>
+                    <input type="text" id="journalTitle" placeholder="Daily Reflection" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-pencil-alt"></i> Entry</label>
+                    <textarea id="journalEntry" rows="4" placeholder="Write your thoughts..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Category</label>
+                    <select id="journalCategory">
+                        <option value="reflection">Daily Reflection</option>
+                        <option value="lesson">Trading Lesson</option>
+                        <option value="mistake">Mistake Analysis</option>
+                        <option value="goal">Goal Setting</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Save Entry
+                    </button>
+                    <button type="button" class="btn-outline" id="cancelJournalBtn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Psychology Modal -->
+    <div class="modal" id="psychologyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Psychology Scores</h2>
+                <button class="modal-close" id="closePsychologyModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Discipline Score</label>
+                    <input type="range" id="disciplineScore" min="0" max="100" value="85">
+                    <span class="range-value" id="disciplineValue">85%</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Emotional Control</label>
+                    <input type="range" id="emotionalScore" min="0" max="100" value="75">
+                    <span class="range-value" id="emotionalValue">75%</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Plan Adherence</label>
+                    <input type="range" id="planScore" min="0" max="100" value="90">
+                    <span class="range-value" id="planValue">90%</span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-primary" id="savePsychologyBtn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> Confirm Action</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to proceed? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-danger" id="confirmYes">
+                    <i class="fas fa-check"></i> Yes, Proceed
+                </button>
+                <button class="btn-outline" id="confirmNo">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed successfully</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
